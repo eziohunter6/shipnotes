@@ -1,0 +1,97 @@
+<svg width="760" height="880" viewBox="0 0 760 880" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t d">
+  <title id="t">How shipnotes works</title>
+  <desc id="d">A weekday-morning GitHub Actions cron pulls activity from GitHub, Figma, and Google Calendar, composes a PM-style standup with an LLM, then posts to Slack.</desc>
+  <defs>
+    <style>
+      .bg { fill: #0D1117; }
+      .divider { stroke: #30363D; stroke-width: 1; }
+      .card { fill: #161B22; stroke: #30363D; stroke-width: 1.25; }
+      .card-soft { fill: #0D1117; stroke: #30363D; stroke-width: 1.25; }
+      .card-deliver { fill: #161B22; stroke: #2B6E2F; stroke-width: 1.25; }
+      .arrow { stroke: #6E7681; stroke-width: 1.75; fill: none; stroke-linecap: round; }
+      .arrowhead { fill: #6E7681; }
+      .h1 { fill: #E6EDF3; font: 600 24px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+      .h3 { fill: #E6EDF3; font: 600 15px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+      .label { fill: #8B949E; font: 700 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; letter-spacing: 0.14em; }
+      .label-deliver { fill: #3FB950; font: 700 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; letter-spacing: 0.14em; }
+      .body { fill: #8B949E; font: 400 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+      .small { fill: #8B949E; font: 400 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+      .mono { fill: #8B949E; font: 500 11px ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace; }
+      .italic { font-style: italic; }
+      .dot-green { fill: #3FB950; }
+      .pill { fill: rgba(56,139,253,0.15); stroke: rgba(56,139,253,0.4); stroke-width: 1; }
+      .pill-text { fill: #79C0FF; font: 600 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    </style>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" class="arrowhead"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="760" height="880"/>
+
+  <text class="h1" x="60" y="58">shipnotes</text>
+  <text class="body" x="60" y="84">A daily standup that writes itself, runs free, lands in Slack at 9am.</text>
+  <rect class="pill" x="568" y="44" width="132" height="22" rx="11"/>
+  <circle class="dot-green" cx="583" cy="55" r="3"/>
+  <text class="pill-text" x="593" y="59">scheduled weekday 9am</text>
+  <line class="divider" x1="60" y1="108" x2="700" y2="108"/>
+
+  <rect class="card" x="120" y="138" width="520" height="84" rx="10"/>
+  <text class="label" x="140" y="164">TRIGGER</text>
+  <text class="mono" x="525" y="164">30 3 * * 1-5</text>
+  <text class="h3" x="140" y="188">GitHub Actions · weekday cron</text>
+  <text class="small" x="140" y="208">Free unlimited minutes on public repos. No VM, no infra.</text>
+
+  <line class="arrow" x1="380" y1="222" x2="380" y2="252" marker-end="url(#ah)"/>
+
+  <text class="label" x="60" y="274">PULL · three sources in parallel</text>
+
+  <rect class="card-soft" x="60" y="286" width="200" height="130" rx="10"/>
+  <text class="h3" x="76" y="312">GitHub</text>
+  <text class="small" x="76" y="334">Commits + PRs you authored</text>
+  <text class="small" x="76" y="350">yesterday, across personal</text>
+  <text class="small" x="76" y="366">and private work repos.</text>
+  <text class="mono" x="76" y="394">via GraphQL · PAT scope: repo</text>
+
+  <rect class="card-soft" x="280" y="286" width="200" height="130" rx="10"/>
+  <text class="h3" x="296" y="312">Figma</text>
+  <text class="small" x="296" y="334">Files you edited, grouped</text>
+  <text class="small" x="296" y="350">by project. Detects design</text>
+  <text class="small" x="296" y="366">work that lives outside git.</text>
+  <text class="mono" x="296" y="394">via REST · personal token</text>
+
+  <rect class="card-soft" x="500" y="286" width="200" height="130" rx="10"/>
+  <text class="h3" x="516" y="312">Calendar</text>
+  <text class="small" x="516" y="334">Meetings yesterday: title,</text>
+  <text class="small" x="516" y="350">duration, who organized.</text>
+  <text class="small" x="516" y="366">Context for the standup.</text>
+  <text class="mono" x="516" y="394">via Google API · OAuth</text>
+
+  <line class="arrow" x1="160" y1="416" x2="160" y2="454"/>
+  <line class="arrow" x1="380" y1="416" x2="380" y2="454"/>
+  <line class="arrow" x1="600" y1="416" x2="600" y2="454"/>
+  <line class="arrow" x1="160" y1="454" x2="600" y2="454"/>
+  <line class="arrow" x1="380" y1="454" x2="380" y2="488" marker-end="url(#ah)"/>
+
+  <rect class="card" x="120" y="492" width="520" height="84" rx="10"/>
+  <text class="label" x="140" y="518">COMPOSE</text>
+  <text class="mono" x="500" y="518">Gemini 2.5 Flash (free)</text>
+  <text class="h3" x="140" y="542">AI standup composition</text>
+  <text class="small" x="140" y="562">System prompt: PM voice, Slack mrkdwn, under 180 words. Dedupes across sources.</text>
+
+  <line class="arrow" x1="380" y1="576" x2="380" y2="606" marker-end="url(#ah)"/>
+
+  <rect class="card-deliver" x="120" y="610" width="520" height="84" rx="10"/>
+  <text class="label-deliver" x="140" y="636">DELIVER · SLACK</text>
+  <text class="h3" x="140" y="660">Post via Incoming Webhook</text>
+  <text class="small" x="140" y="680">Block Kit formatted. Header + stats line + standup body. Lands at 9am sharp.</text>
+
+  <line class="arrow" x1="380" y1="694" x2="380" y2="724" marker-end="url(#ah)"/>
+
+  <rect class="card-soft" x="160" y="728" width="440" height="76" rx="10" stroke-dasharray="4 4"/>
+  <text class="label" x="180" y="754">ARCHIVE · OPTIONAL</text>
+  <text class="h3" x="180" y="778">latest.json committed to repo</text>
+  <text class="small" x="180" y="798">Searchable history. Wire to a portfolio page so visitors see today's standup live.</text>
+
+  <text class="small italic" x="60" y="854">If ANTHROPIC_API_KEY is set, Claude composes instead of Gemini. Every source is opt-in via env var.</text>
+</svg>
